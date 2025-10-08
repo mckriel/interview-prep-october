@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # run from terminal with 'docker exec -it interview-prep mysql -u matt -p interview-prep'
+  mysql:
+    image: mysql:8.0
+    container_name: interview-prep
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: interview-prep
+      MYSQL_USER: matt
+      MYSQL_PASSWORD: matt123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # change this based on what sql exercise you want to run
+      # run'docker-compose down -v' to ensure you clear the volumes
+      - ./sql/sql-2:/docker-entrypoint-initdb.d 
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  mysql_data:
