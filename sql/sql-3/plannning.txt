@@ -1,0 +1,44 @@
+Requirements:
+- Users can create posts and comments
+- Posts can have tags (many-to-many relationship)
+- Users can follow other users
+- Track post views and likes
+
+Base tables:
+    User --< Post
+    Post --< Comment
+    Post >-< Tag
+
+Table schema:
+    User
+        user_id
+        username
+        email
+
+    Post
+        post_id
+        title
+        content
+        views_count
+        user_id
+
+    PostLike
+        post_id
+        user_id
+
+    Comment
+        comment_id
+        comment
+        post_id
+
+    Tag
+        tag_id
+        tag
+
+    PostTag
+        post_id
+        tag_id
+
+    UserFollow
+        follower_id
+        following_id
