@@ -17,7 +17,7 @@ services:
       - mysql_data:/var/lib/mysql
       # change this based on what sql exercise you want to run
       # run'docker-compose down -v' to ensure you clear the volumes
-      - ./sql/sql-2:/docker-entrypoint-initdb.d 
+      - ./sql/sql-3:/docker-entrypoint-initdb.d 
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

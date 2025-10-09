@@ -39,6 +39,6 @@ Table schema:
         post_id
         tag_id
 
-    UserFollow
+    UserFollow X
         follower_id
         following_id
